@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول</title>
+  <style>
+    /* قاعدة عامة */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* صندوق تسجيل الدخول */
+    .login-container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.3s ease;
+    }
+
+    .login-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .login-container h2 {
+      margin-bottom: 25px;
+      color: #333;
+      font-size: 26px;
+    }
+
+    /* الحقول */
+    .login-container input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .login-container input:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+
+    /* زر الدخول */
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #4CAF50;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-container button:hover {
+      background: #45a049;
+    }
+
+    /* رسالة الخطأ */
+    #message {
+      margin-top: 15px;
+      color: red;
+      font-size: 15px;
+      min-height: 20px;
+    }
+
+    /* تجاوب مع الشاشات الصغيرة */
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 25px 20px;
+      }
+
+      .login-container h2 {
+        font-size: 22px;
+      }
+
+      .login-container button {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>تسجيل الدخول</h2>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required />
+      <input type="password" id="password" placeholder="كلمة المرور" required minlength="6" />
+      <button type="submit">دخول</button>
+    </form>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // مثال JS بسيط للتحقق من البيانات
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      // تحقق وهمي (يمكن ربطه بقاعدة بيانات لاحقاً)
+      if(email && password.length >= 6){
+        message.style.color = "green";
+        message.textContent = "تم تسجيل الدخول بنجاح! (محاكاة)";
+      } else {
+        message.style.color = "red";
+        message.textContent = "يرجى إدخال بريد وكلمة مرور صحيحة";
+      }
+    });
+  </script>
+</body>
+</html>
